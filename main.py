@@ -1,21 +1,26 @@
-# Reviewing my own 2026 like a film: the apology outlasted the plan.
+# Life review, 2026 edition: the apology folder outlived every plan.
+# Entry writer for the one-line review contest; limit is 200 chars.
 import os
+from pathlib import Path
 
-LINE = "Three stars for effort: I answered \"almost done\" 47 times in March, and by December the apology had its own folder."
-LIMIT = 200
+ENTRY = "Three stars for effort: I answered \"almost done\" 47 times in March, and by December the apology had its own folder."
+MAX_CHARS = 200
+OUT_FILE = Path("/output/entry.txt")
+
+
+def validate(text: str) -> str:
+    cleaned = text.strip()
+    assert cleaned == text, "no padding allowed around the review"
+    assert "\n" not in text and "\r" not in text, "one line only"
+    assert 1 <= len(text) <= MAX_CHARS, f"length {len(text)} over {MAX_CHARS}"
+    return text
 
 
 def main() -> None:
-    if LINE != LINE.strip():
-        raise ValueError("entry must not carry leading or trailing space")
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry must stay on a single line")
-    if not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+    line = validate(ENTRY)
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(line + os.linesep, encoding="utf-8")
+    print(f"life-review entry: {len(line)} chars -> {OUT_FILE}")
 
 
 if __name__ == "__main__":

@@ -17,3 +17,5 @@ python3 main.py
 ```
 
 That writes the line above to `/output/entry.txt` after checking it is a single line within 200 characters.
+
+Why this line: a star rating sets the review frame, the March count makes the confession concrete, and the December folder lands the joke without explaining it. Drafts about notebooks and snooze buttons were cut for being softer.
